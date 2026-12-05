@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // หมายเหตุ: กฎนี้ออกแบบให้ใช้งานร่วมกับโหมด "เข้าสู่ระบบแบบง่าย (Simple Login)"
+    // ได้ทันทีโดยไม่ต้องบังคับเปิด Firebase Email Auth
+    // หากนำไปใช้งานจริงแบบสาธารณะ แนะนำให้เปิด Firebase Auth แล้วจำกัด request.auth != null
+    match /{col}/{docId} {
+      allow read, write: if col in [
+        'settings',
+        'semesters',
+        'teachers',
+        'subjects',
+        'studyGroups',
+        'rooms',
+        'assignments',
+        'timetables',
+        'users'
+      ];
+    }
+  }
+}
